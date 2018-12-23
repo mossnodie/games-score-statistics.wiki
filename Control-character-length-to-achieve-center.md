@@ -1,20 +1,22 @@
-### 控制字符长度来实现剧中效果的ui
+# 控制字符长度来实现剧中效果的ui
 
 ## **UI_H的接口列表**    
 
   **方法**   
-    - `void printstr(char * s,int u_len);` @desc:按照ulen长度,居中显示一串字符串  
-    - `void printunintystr(char * s,int u_len);` @desc:按照ulen长度,居中打印一串字符串,并拓展变
+    - `void                          printstr(char * s);` @desc:按照ulen长度,居中显示一串字符串  
+    - `void                          printunintystr(char * s);` @desc:按照ulen长度,居中打印一串字符串,并拓展变
 
   **属性**  
-    - `ZERO_STR "空串\0"` 
-    - `NULL_STR "空值\0"` 
-    - `LONG_STR "长串\0"` 
-
+    - `ZERO_STR                      "空串\0"` 
+    - `NULL_STR                      "空值\0"` 
+    - `LONG_STR                      "长串\0"` 
+    - `DISPLAY_MAX_STRING_LENGTH     10 `
 ## **UI_C的实现列表**    
- 
+  **属性**  
+    - `u_len 最大字符串长度` 
+
   **方法**  
-    - `void strlength(char * s);` @desc:解决UTF8下中文长度3位但是位置长度只有两位的问题
+    - `void                         strlength(char * s);` @desc:解决UTF8下中文长度3位但是位置长度只有两位的问题
 
 
 
@@ -29,27 +31,28 @@
 
 `ui.h` 文件源代码  
 ```c
-#ifndef UI_H
-#define UI_H
-#include "stdhead.h"
-#define DISPLAY_MAX_STRING_LENGTH 10
-#define ZERO_STR "空串\0"
-#define NULL_STR "空值\0"
-#define LONG_STR "长串\0"
-extern void printunintystr(char * s);
-extern void printstr(char * s);
-static int strlength(char * s);
+#ifndef       UI_H
+#define       UI_H
+#include      "stdhead.h"
+#define       DISPLAY_MAX_STRING_LENGTH 10
+#define       ZERO_STR "空串\0"
+#define       NULL_STR "空值\0"
+#define       LONG_STR "长串\0"
+extern void   printunintystr(char * s);
+extern void   printstr(char * s);
+static int    strlength(char * s);
 #endif // UI_H
 ```
 `ui.c` 文件源代码  
 ```h
-#include "ui.h"
+#include      "ui.h"
+
 int u_len = DISPLAY_MAX_STRING_LENGTH;
 char * null_str = NULL_STR;
 char * zero_str = ZERO_STR;
 char * long_str = LONG_STR;
 
-static int strlength(char * s,int u_len){
+static int strlength(char * s){
 
     int res = 0;
     double flag_cn_op = 0.0;
@@ -83,7 +86,7 @@ static int strlength(char * s,int u_len){
 
 
 
-extern void printstr(char * s,int u_len) {
+extern void printstr(char * s) {
 
     if(!s) s = null_str;
 
