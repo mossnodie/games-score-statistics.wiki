@@ -158,4 +158,5 @@ void test() {
 
 结果如下:
 
-![](/home/mossnodie/Desktop/deepin-screen-recorder_Select area_20181223132115.gif)
+
+![deepin-screen-recorder_Select area_20181223132115.gif](https://i.loli.net/2018/12/23/5c1f1bf83b6f1.gif)
