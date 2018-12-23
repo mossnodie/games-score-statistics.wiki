@@ -30,24 +30,24 @@
 
 
 `ui.h` 文件源代码  
-```c
-#ifndef       UI_H
-#define       UI_H
-#include      "stdhead.h"
-#define       DISPLAY_MAX_STRING_LENGTH 10
-#define       ZERO_STR "空串\0"
-#define       NULL_STR "空值\0"
-#define       LONG_STR "长串\0"
-extern void   printunintystr(char * s);
-extern void   printstr(char * s);
-static int    strlength(char * s);
-#endif // UI_H
+```h
+#ifndef GAMES_SCORE_STATISTICS_UI_H
+#define GAMES_SCORE_STATISTICS_UI_H
+#include "stdhead.h"
+#define DISPLAY_MAX_STRING_LENGTH 10
+#define ZERO_STR "空串\0"
+#define NULL_STR "空值\0"
+#define LONG_STR "长串\0"
+extern void printunintystr(char * s);
+extern void printstr(char * s);
+static int strlength(char * s);
+#endif //GAMES_SCORE_STATISTICS_UI_H
 ```
 `ui.c` 文件源代码  
-```h
-#include      "ui.h"
+```c
+#include "../lib/ui.h"
 
-int u_len = DISPLAY_MAX_STRING_LENGTH;
+static int u_len = DISPLAY_MAX_STRING_LENGTH;
 char * null_str = NULL_STR;
 char * zero_str = ZERO_STR;
 char * long_str = LONG_STR;
@@ -125,23 +125,19 @@ extern void printunintystr(char * s) {
     printstr(s);
     printf("|");
 }
-
 ```
 `stdhead.h` 全局头文件
 ```h
-#ifndef STDHEAD_H
-#define STDHEAD_H
+#ifndef GAMES_SCORE_STATISTICS_STDHEAD_H
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#endif // STDHEAD_H
-
+#endif //GAMES_SCORE_STATISTICS_STDHEAD_H
 ```
 `test.c` 单元测试
 ```c
-#include "ui.h"
-
-void test() {
+#include "lib/ui.h"
+void uitest() {
 
     printunintystr("中北大学\0");
     printf("\n");
@@ -155,7 +151,6 @@ void test() {
     printf("\n");
     printunintystr("太原理工大学\0");
     printf("\n");
-    return ;
 
 }
 ```
