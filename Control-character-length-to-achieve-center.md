@@ -158,4 +158,4 @@ void uitest() {
 结果如下:
 
 
-![deepin-screen-recorder_Select area_20181223132115.gif](https://i.loli.net/2018/12/23/5c1f1bf83b6f1.gif)
+![ui.gif](https://i.loli.net/2018/12/23/5c1f3ff8d1e05.gif)
